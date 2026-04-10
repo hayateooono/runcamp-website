@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUNCAMP | ランニングをもっと夢中に</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Montserrat:wght@400;600;800;900&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#F97316',
+                            navy: '#1E293B',
+                            dark: '#111827', // テキスト用
+                            gray: '#F9FAFB', // 背景用
+                            gold: '#B8860B', // 高級感を出すためのゴールド
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Shippori Mincho"', 'serif'], // 縦書き見出し用
+                        en: ['"Montserrat"', 'sans-serif'], // 英字見出し用
+                    },
+                    letterSpacing: {
+                        widest: '.2em',
+                        tighter: '-.05em',
+                    },
+                    animation: {
+                        'ken-burns': 'kenBurns 20s infinite alternate',
+                        'slideshow': 'slideShow 16s linear infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                        'zoom-in': 'zoomIn 0.3s ease-out forwards',
+                    },
+                    keyframes: {
+                        kenBurns: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                        slideShow: {
+                            '0%': { opacity: '0', transform: 'scale(1)' },
+                            '4%': { opacity: '1' },   // フェードイン (約0.6秒)
+                            '25%': { opacity: '1' },  // 表示維持 (4秒まで)
+                            '29%': { opacity: '0', transform: 'scale(1.1)' }, // フェードアウト
+                            '100%': { opacity: '0', transform: 'scale(1)' }, // 待機
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        zoomIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .font-en {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Vertical Writing Mode */
+        .writing-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        
+        /* Scroll Animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* FAQ Accordion */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        
+        /* Custom Scrollbar for Horizontal Scroll */
+        .scrollbar-custom::-webkit-scrollbar {
+            height: 8px;
+        }
+        .scrollbar-custom::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        .scrollbar-custom::-webkit-scrollbar-thumb {
+            background: #F97316;
+            border-radius: 4px;
+        }
+        .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+            background: #ea580c;
+        }
+
+        /* Story Card Effects */
+        .story-card {
+            opacity: 0.4;
+            transform: scale(0.9);
+            filter: blur(2px);
+            transition: all 0.5s ease;
+        }
+        .story-card.in-view {
+            opacity: 1;
+            transform: scale(1);
+            filter: blur(0);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        /* Progress Bar */
+        .story-progress-container {
+            width: 100%;
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        .story-progress-bar {
+            height: 100%;
+            background: #F97316;
+            width: 0%;
+            transition: width 0.1s linear;
+            border-radius: 2px;
+        }
+        
+        /* Custom Shadow for Guarantee Section (Orange/Gold Glow) */
+        .guarantee-glow-shadow {
+            box-shadow: 0 15px 35px rgba(184, 134, 11, 0.5), 0 5px 15px rgba(184, 134, 11, 0.2);
+        }
+
+        /* ACHIEVEMENT Gold Text Shadow */
+        .gold-shadow-text {
+            color: #B8860B; /* brand-gold */
+            text-shadow: 0 0 10px rgba(184, 134, 11, 0.8), 0 0 20px rgba(184, 134, 11, 0.5);
+        }
+        
+        /* Schedule Item Styling */
+        .schedule-item {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 1rem;
+            align-items: center;
+            position: relative;
+        }
+        .schedule-item .day-box {
+            width: 48px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+            border-radius: 0.25rem;
+        }
+        .schedule-item .content-box {
+            flex-grow: 1;
+            min-height: 40px; /* Ensure minimum height for stability */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        /* Text Shadow for Hero */
+        .text-shadow-strong {
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body class="text-brand-dark bg-white pb-20 md:pb-0">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-white/0 transition-all duration-300 group hover:bg-white/95 hover:backdrop-blur-sm border-b border-transparent hover:border-gray-100" id="header">
+        <div class="container mx-auto px-6 py-6 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 relative z-50">
+                <span class="font-en font-black text-2xl tracking-tighter text-white group-hover:text-brand-dark transition-colors duration-300">RUNCAMP</span>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-6 font-bold text-[10px] xl:text-xs tracking-widest font-en relative z-50">
+                <a href="#concept" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">CONCEPT</a>
+                <a href="#voice" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">VOICE</a>
+                <a href="#story" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">STORY</a>
+                <a href="#method" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">METHOD</a>
+                <a href="#coach" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">COACH</a>
+                <a href="#members" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">MEMBERS</a>
+                <a href="#service" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">SERVICE</a>
+                <a href="#plan" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">PLAN</a>
+            </nav>
+        </div>
+        
+        <!-- Header Background Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-transparent pointer-events-none transition-opacity duration-300 group-hover:opacity-0"></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full overflow-hidden bg-brand-navy">
+        <div class="absolute inset-0 z-0">
+            <!-- Image Slideshow Container -->
+            <img src="./assets/images/hero1.jpg" alt="Running Group" class="absolute inset-0 w-full h-full object-cover opacity-0 animate-slideshow" style="animation-delay: 0s;">
+            <img src="./assets/images/hero2.jpg" alt="Track Running" class="absolute inset-0 w-full h-full object-cover opacity-0 animate-slideshow" style="animation-delay: 4s;">
+            <img src="./assets/images/hero3.jpg" alt="Finish Line" class="absolute inset-0 w-full h-full object-cover opacity-0 animate-slideshow" style="animation-delay: 8s;">
+            <img src="./assets/images/hero4.jpg" alt="High Five" class="absolute inset-0 w-full h-full object-cover opacity-0 animate-slideshow" style="animation-delay: 12s;">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+        
+        <!-- コンテンツコンテナ：Flexboxで中央配置 -->
+        <div class="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none pb-16">
+            <!-- Main Vertical Title -->
+            <h1 class="writing-vertical text-white font-serif font-bold text-xl md:text-2xl lg:text-3xl tracking-[0.5em] fade-up is-visible whitespace-nowrap" style="text-shadow: 0 4px 30px rgba(0,0,0,0.6);">
+                ランニングをもっと夢中に。
+            </h1>
+        </div>
+
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center gap-4 pb-4 pointer-events-none">
+            <span class="text-[10px] font-en tracking-widest text-white/70 mb-2">SCROLL</span>
+            <div class="w-[1px] h-12 bg-white/30 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-brand-orange animate-[scrolldown_2s_cubic-bezier(0.77,0,0.175,1)_infinite]"></div>
+            </div>
+        </div>
+        <style>
+            @keyframes scrolldown { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+        </style>
+    </section>
+
+    <!-- CONCEPT Section -->
+    <section class="py-32 bg-white text-center" id="concept">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto fade-up">
+                <span class="text-brand-orange font-en font-bold tracking-widest text-sm mb-4 block">CONCEPT</span>
+                <h2 class="text-3xl md:text-4xl font-bold leading-relaxed tracking-wide mb-10 text-brand-dark font-sans">
+                    ただ走るだけの毎日に、<br>
+                    <span class="bg-gradient-to-r from-orange-100 to-transparent px-2">「確かな成長」</span>と<span class="bg-gradient-to-r from-orange-100 to-transparent px-2">「仲間」</span>を。
+                </h2>
+                <p class="text-brand-dark/70 leading-loose text-lg mb-8 text-left md:text-center font-sans">
+                    「頑張っているのに記録が伸びない」「怪我を繰り返してしまう」「一人だとモチベーションが続かない」<br><br>
+                    真面目なランナーほど、孤独な壁にぶつかります。<br>
+                    RUNCAMPは、そんなあなたのための「大人の部活動」。<br>
+                    プロの指導と、志を共にする仲間がいれば、ランニングはもっと楽しく、もっと自由になります。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENT Section -->
+    <section class="py-20 bg-brand-navy text-white border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 divide-y md:divide-y-0 md:divide-x divide-white/20 text-center">
+                <div class="fade-up pt-8 md:pt-0">
+                    <p class="text-brand-orange font-bold tracking-widest text-sm mb-2 font-en">PB ACHIEVEMENT RATE</p>
+                    <h3 class="text-lg md:text-xl font-bold mb-4">自己ベスト達成率</h3>
+                    <div class="gold-shadow-text text-8xl md:text-9xl font-black font-en tracking-tighter flex justify-center items-baseline gap-2">
+                        93<span class="text-4xl md:text-5xl">%</span>
+                    </div>
+                    <p class="text-white/60 text-xs mt-4">※6ヶ月以上在籍した会員の実績</p>
+                </div>
+                <div class="fade-up pt-12 md:pt-0">
+                    <p class="text-brand-orange font-bold tracking-widest text-sm mb-2 font-en">AVG. TIME REDUCTION</p>
+                    <h3 class="text-lg md:text-xl font-bold mb-4">フルマラソン平均短縮タイム</h3>
+                    <div class="gold-shadow-text text-8xl md:text-9xl font-black font-en tracking-tighter flex justify-center items-baseline gap-2">
+                        <span class="text-4xl md:text-5xl text-brand-gold">-</span>18<span class="text-4xl md:text-5xl">min</span>
+                    </div>
+                    <p class="text-white/60 text-xs mt-4">※RUNCAMPメソッド実践者の平均値</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VOICE Section -->
+    <section class="py-32 bg-brand-navy text-white relative border-t border-white/10" id="voice">
+        <!-- Background Texture -->
+        <div class="absolute inset-0 opacity-10 bg-[url('./assets/images/bg1.png')]"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="mb-20 text-center fade-up">
+                <span class="text-brand-orange font-en font-bold tracking-widest text-sm mb-2 block">VOICE</span>
+                <h2 class="text-3xl md:text-5xl font-black tracking-tighter mb-4">
+                    RUNCAMP参加者の実績
+                </h2>
+                <p class="text-white/70 font-bold text-sm md:text-base">
+                    多くの方が自己ベストを大幅に更新しています。<br class="md:hidden">次はあなたの番です。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-start">
+                <!-- Voice 1: 40s Male -->
+                <div class="bg-white rounded-lg p-8 text-brand-dark relative shadow-2xl fade-up group hover:-translate-y-2 transition duration-300 border-t-4 border-brand-orange h-full flex flex-col">
+                    <!-- Result Badge -->
+                    <div class="absolute -top-5 -right-2 bg-brand-orange text-white font-black text-center px-4 py-2 rounded shadow-lg transform rotate-2 group-hover:rotate-0 transition border-2 border-white leading-tight">
+                        <span class="text-xs block font-normal">約27分短縮</span>
+                        <span class="text-xl">サブ3</span>
+                    </div>
+
+                    <div class="mb-6">
+                        <p class="text-xs text-brand-dark/50 font-bold mb-2">RUNCAMPを受講して</p>
+                        <h3 class="text-lg font-bold leading-snug text-brand-navy border-l-4 border-brand-orange pl-3 mb-4">
+                            「一人の限界」を突破！<br>
+                            ケガなく練習を継続し<br>
+                            念願のサブ3達成！
+                        </h3>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                                <img src="./assets/images/voice1.jpg" alt="40代 男性" class="w-full h-full object-cover">
+                            </div>
+                            <p class="font-bold text-sm text-brand-dark/70">40代 男性</p>
+                        </div>
+                    </div>
+
+                    <!-- Before/After Data -->
+                    <div class="bg-brand-gray/50 rounded p-4 mb-6 text-center border border-gray-100">
+                        <div class="flex justify-between text-[10px] text-gray-400 font-bold font-en mb-1 px-4">
+                            <span>Before</span>
+                            <span>After</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-2 font-black font-en">
+                            <span class="text-gray-400 text-lg line-through decoration-2 decoration-gray-300">3:26:02</span>
+                            <i class="fa-solid fa-arrow-right text-brand-orange text-xs"></i>
+                            <span class="text-brand-orange text-2xl">2:58:45</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-1">
+                        <h4 class="font-bold text-base mb-3 text-brand-navy">「『もう伸びないかも』という不安が、『まだ行ける』という確信に変わりました。」</h4>
+                        <p class="text-xs text-brand-dark/70 leading-relaxed">
+                            自己流で月300km走っても記録が伸びず、怪我ばかり。RUNCAMPで『骨格に合ったフォーム』を学び、無駄な力が抜けました。練習量は以前より減ったのに、タイムは大幅更新。理論に基づいた指導のおかげで、40代でサブ3を達成できました。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Voice 2: 50s Male -->
+                <div class="bg-white rounded-lg p-8 text-brand-dark relative shadow-2xl fade-up group hover:-translate-y-2 transition duration-300 border-t-4 border-brand-navy h-full flex flex-col" style="transition-delay: 0.1s;">
+                    <!-- Result Badge -->
+                    <div class="absolute -top-5 -right-2 bg-brand-navy text-white font-black text-center px-4 py-2 rounded shadow-lg transform -rotate-1 group-hover:rotate-0 transition border-2 border-white leading-tight">
+                        <span class="text-xs block font-normal">約25分短縮</span>
+                        <span class="text-xl">PB更新</span>
+                    </div>
+
+                    <div class="mb-6">
+                        <p class="text-xs text-brand-dark/50 font-bold mb-2">RUNCAMPを受講して</p>
+                        <h3 class="text-lg font-bold leading-snug text-brand-navy border-l-4 border-brand-navy pl-3 mb-4">
+                            計画的な練習とEXで<br>
+                            トレーニングを継続でき<br>
+                            大幅自己ベスト！
+                        </h3>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                                <img src="./assets/images/voice2.jpg" alt="50代 男性" class="w-full h-full object-cover">
+                            </div>
+                            <p class="font-bold text-sm text-brand-dark/70">50代 男性</p>
+                        </div>
+                    </div>
+
+                     <!-- Before/After Data -->
+                     <div class="bg-brand-gray/50 rounded p-4 mb-6 text-center border border-gray-100">
+                        <div class="flex justify-between text-[10px] text-gray-400 font-bold font-en mb-1 px-4">
+                            <span>Before</span>
+                            <span>After</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-2 font-black font-en">
+                            <span class="text-gray-400 text-lg line-through decoration-2 decoration-gray-300">3:54:20</span>
+                            <i class="fa-solid fa-arrow-right text-brand-navy text-xs"></i>
+                            <span class="text-brand-navy text-2xl">3:28:48</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-1">
+                        <h4 class="font-bold text-base mb-3 text-brand-navy">「50代での大幅自己ベスト。年齢は言い訳にならないと証明できました。」</h4>
+                        <p class="text-xs text-brand-dark/70 leading-relaxed">
+                            若い頃のような体力任せの走りが通用しなくなり、後半の失速が悩みでした。ここで『反力』を使う走り方を教わり、楽にスピードが出るように。仲間と切磋琢磨する環境も刺激的で、大人の部活動のような3ヶ月でした。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Voice 3: 50s Female -->
+                <div class="bg-white rounded-lg p-8 text-brand-dark relative shadow-2xl fade-up group hover:-translate-y-2 transition duration-300 border-t-4 border-brand-orange h-full flex flex-col" style="transition-delay: 0.2s;">
+                    <!-- Result Badge -->
+                    <div class="absolute -top-5 -right-2 bg-brand-orange text-white font-black text-center px-4 py-2 rounded shadow-lg transform rotate-1 group-hover:rotate-0 transition border-2 border-white leading-tight">
+                        <span class="text-xs block font-normal">棄権から</span>
+                        <span class="text-xl">完走！</span>
+                    </div>
+
+                    <div class="mb-6">
+                        <p class="text-xs text-brand-dark/50 font-bold mb-2">RUNCAMPを受講して</p>
+                        <h3 class="text-lg font-bold leading-snug text-brand-navy border-l-4 border-brand-orange pl-3 mb-4">
+                            安心感を持って<br>
+                            練習に取り組める環境が<br>
+                            継続の鍵だった！
+                        </h3>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                                <img src="./assets/images/voice3.jpg" alt="50代 女性" class="w-full h-full object-cover">
+                            </div>
+                            <p class="font-bold text-sm text-brand-dark/70">50代 女性</p>
+                        </div>
+                    </div>
+
+                    <!-- Before/After Data -->
+                    <div class="bg-brand-gray/50 rounded p-4 mb-6 text-center border border-gray-100">
+                        <div class="flex justify-between text-[10px] text-gray-400 font-bold font-en mb-1 px-4">
+                            <span>Before</span>
+                            <span>After</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-2 font-black">
+                            <span class="text-gray-400 text-sm">関門棄権</span>
+                            <i class="fa-solid fa-arrow-right text-brand-orange text-xs"></i>
+                            <span class="text-brand-orange text-2xl font-en">6:09:42</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-1">
+                        <h4 class="font-bold text-base mb-3 text-brand-navy">「『安心感』が継続の鍵。リベンジ成功！」</h4>
+                        <p class="text-xs text-brand-dark/70 leading-relaxed">
+                            「これをやれば大丈夫」という安心感があり継続できました。コーチの励ましや仲間との日誌がやる気を引き出し、孤独な練習から脱却できました。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY Section -->
+    <section class="py-24 bg-brand-gray relative overflow-hidden" id="story">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="mb-8 text-center fade-up">
+                <span class="text-brand-orange font-en font-bold tracking-widest text-sm mb-2 block">WHY RUNCAMP?</span>
+                <h2 class="text-3xl md:text-4xl font-black font-en tracking-tighter text-brand-dark">
+                    STORY OF GROWTH
+                </h2>
+                <p class="mt-2 text-brand-dark/60 font-bold text-sm">自己ベスト更新への物語</p>
+            </div>
+            <div class="max-w-3xl mx-auto mb-8 fade-up px-4">
+                <div class="flex justify-between text-[10px] font-bold text-brand-orange/60 mb-2 font-en tracking-widest"><span>START</span><span>GOAL</span></div>
+                <div class="story-progress-container"><div class="story-progress-bar" id="storyProgressBar"></div></div>
+            </div>
+            <div class="relative fade-up group/slider">
+                <button id="storyPrevBtn" class="absolute left-0 md:-left-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-brand-orange text-brand-dark hover:text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 opacity-0 group-hover/slider:opacity-100 md:opacity-100 border border-gray-100 backdrop-blur-sm hidden md:flex"><i class="fa-solid fa-chevron-left"></i></button>
+                <button id="storyNextBtn" class="absolute right-0 md:-right-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-brand-orange text-brand-dark hover:text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 opacity-0 group-hover/slider:opacity-100 md:opacity-100 border border-gray-100 backdrop-blur-sm hidden md:flex"><i class="fa-solid fa-chevron-right"></i></button>
+                <div class="text-center text-[10px] text-brand-orange font-bold tracking-widest mb-4 animate-pulse md:hidden">SWIPE <i class="fa-solid fa-arrow-right ml-1"></i></div>
+                <div id="storyContainer" class="flex gap-6 md:gap-12 overflow-x-auto pb-12 snap-x snap-mandatory scrollbar-custom px-6 md:px-[calc(50%-225px)] -mx-6 md:mx-0 py-8 items-center scroll-smooth">
+                    <div class="story-card flex-shrink-0 w-[85vw] md:w-[450px] snap-center bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="./assets/images/story1.jpg" alt="目標設定" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                            <div class="absolute top-0 left-0 bg-brand-navy text-white px-4 py-2 text-xl font-bold font-en rounded-br-lg">01</div>
+                        </div>
+                        <div class="p-8"><h3 class="text-xl font-bold mb-3 flex items-center gap-3 text-brand-navy">目標設定 <i class="fa-solid fa-flag-checkered text-brand-orange text-lg"></i></h3><p class="text-sm text-brand-dark/70 leading-relaxed">無料ヒアリングで現在地とゴールを明確化。漠然とした不安を、確かな目標に変えます。</p></div>
+                    </div>
+                    <div class="story-card flex-shrink-0 w-[85vw] md:w-[450px] snap-center bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="./assets/images/story2.jpg" alt="メニュー" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                            <div class="absolute top-0 left-0 bg-brand-navy text-white px-4 py-2 text-xl font-bold font-en rounded-br-lg">02</div>
+                        </div>
+                        <div class="p-8"><h3 class="text-xl font-bold mb-3 flex items-center gap-3 text-brand-navy">練習メニュー＆動画 <i class="fa-solid fa-list-check text-brand-orange text-lg"></i></h3><p class="text-sm text-brand-dark/70 leading-relaxed">あなた専用のメニューと動き作り動画が届きます。「何をすればいいか」迷う時間はゼロに。</p></div>
+                    </div>
+                    <div class="story-card flex-shrink-0 w-[85vw] md:w-[450px] snap-center bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="./assets/images/story3.jpg" alt="実践" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                            <div class="absolute top-0 left-0 bg-brand-navy text-white px-4 py-2 text-xl font-bold font-en rounded-br-lg">03</div>
+                        </div>
+                        <div class="p-8"><h3 class="text-xl font-bold mb-3 flex items-center gap-3 text-brand-navy">走る＆EXで改善 <i class="fa-solid fa-person-running text-brand-orange text-lg"></i></h3><p class="text-sm text-brand-dark/70 leading-relaxed">フォーム改善EXで身体を整えながら実践。怪গ্を防ぎ、効率的に走力を積み上げます。</p></div>
+                    </div>
+                    <div class="story-card flex-shrink-0 w-[85vw] md:w-[450px] snap-center bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="./assets/images/story4.jpg" alt="フィードバック" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                            <div class="absolute top-0 left-0 bg-brand-navy text-white px-4 py-2 text-xl font-bold font-en rounded-br-lg">04</div>
+                        </div>
+                        <div class="p-8"><h3 class="text-xl font-bold mb-3 flex items-center gap-3 text-brand-navy">2人のコーチと通話 <i class="fa-solid fa-video text-brand-orange text-lg"></i></h3><p class="text-sm text-brand-dark/70 leading-relaxed">走力と身体、両面のプロと1on1。自分では気づけない癖や課題を修正する転換点です。</p></div>
+                    </div>
+                    <div class="story-card flex-shrink-0 w-[85vw] md:w-[450px] snap-center bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="./assets/images/story5.jpg" alt="トライ＆エラー" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                            <div class="absolute top-0 left-0 bg-brand-navy text-white px-4 py-2 text-xl font-bold font-en rounded-br-lg">05</div>
+                        </div>
+                        <div class="p-8"><h3 class="text-xl font-bold mb-3 flex items-center gap-3 text-brand-navy">トライ＆エラー <i class="fa-solid fa-rotate-right text-brand-orange text-lg"></i></h3><p class="text-sm text-brand-dark/70 leading-relaxed">正しい指針があるから失敗は怖くない。修正して走る、その繰り返しが強さを作ります。</p></div>
+                    </div>
+                    <div class="story-card flex-shrink-0 w-[85vw] md:w-[450px] snap-center bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="./assets/images/story6.jpg" alt="交流" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                            <div class="absolute top-0 left-0 bg-brand-navy text-white px-4 py-2 text-xl font-bold font-en rounded-br-lg">06</div>
+                        </div>
+                        <div class="p-8"><h3 class="text-xl font-bold mb-3 flex items-center gap-3 text-brand-navy">仲間と交流 <i class="fa-solid fa-users text-brand-orange text-lg"></i></h3><p class="text-sm text-brand-dark/70 leading-relaxed">ライブ配信やコミュニティで仲間の頑張りに触れる。それが継続の力となり、心を支えます。</p></div>
+                    </div>
+                    <div class="story-card flex-shrink-0 w-[85vw] md:w-[450px] snap-center bg-gradient-to-br from-brand-orange to-orange-600 text-white rounded-lg shadow-lg overflow-hidden relative group flex items-center">
+                        <div class="absolute inset-0 bg-[url('./assets/images/bg1.png')] opacity-20"></div>
+                        <div class="p-8 flex flex-col items-center justify-center text-center w-full relative z-10 h-full">
+                            <div class="w-20 h-20 bg-white text-brand-orange rounded-full flex items-center justify-center shadow-2xl flex-shrink-0 animate-bounce mb-6"><i class="fa-solid fa-trophy text-4xl"></i></div>
+                            <div><h3 class="text-3xl font-black font-en mb-2 tracking-wider">GOAL</h3><h4 class="text-2xl font-bold mb-4">自己ベスト更新</h4><p class="text-sm text-white/90 leading-relaxed">自信を持ってスタートラインへ。<br>積み重ねた日々が、新しい景色へと連れて行きます。</p></div>
+                        </div>
+                    </div>
+                    <div class="story-card flex-shrink-0 w-[85vw] md:w-[450px] snap-center bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group cursor-pointer hover:-translate-y-2 transition duration-500" id="restartBtn">
+                        <div class="relative h-56 overflow-hidden bg-gray-50 flex items-center justify-center group-hover:bg-brand-orange/5 transition">
+                            <i class="fa-solid fa-flag-checkered text-9xl text-gray-200 group-hover:text-brand-orange/10 transition duration-500 transform group-hover:scale-110 absolute"></i>
+                            <div class="absolute top-0 left-0 bg-brand-dark text-white px-4 py-2 text-xl font-bold font-en rounded-br-lg">NEXT</div>
+                            <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-md z-10 group-hover:shadow-xl transition"><i class="fa-solid fa-rotate-left text-3xl text-brand-navy group-hover:text-brand-orange group-hover:-rotate-180 transition duration-700"></i></div>
+                        </div>
+                        <div class="p-8 text-center"><h3 class="text-xl font-bold mb-3 text-brand-navy">次の目標へ</h3><p class="text-sm text-brand-dark/70 leading-relaxed mb-4">ゴールは、新しいスタートライン。<br>さらなる高みを目指して、物語は続きます。</p><span class="text-xs font-bold text-brand-orange border-b border-brand-orange pb-1 group-hover:opacity-80">最初に戻る</span></div>
+                    </div>
+                    <div class="w-1 flex-shrink-0"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METHOD Section -->
+    <section class="py-32 bg-white" id="method">
+        <div class="container mx-auto px-6">
+            <div class="mb-16 text-center fade-up">
+                <span class="text-brand-orange font-en font-bold tracking-widest text-sm mb-2 block">METHOD</span>
+                <h2 class="text-4xl md:text-5xl font-black font-en tracking-tighter text-brand-dark">
+                    THE RUNCAMP METHOD
+                </h2>
+                <p class="mt-4 text-brand-dark/60 font-bold">身体の専門家による<span class="text-brand-orange text-xl">1on1指導</span>。<br>「機能」を変える根本解決のアプローチ。</p>
+            </div>
+
+            <!-- Intro: Problem & Solution -->
+            <div class="max-w-4xl mx-auto mb-20 fade-up">
+                <div class="bg-gray-50 rounded-2xl p-8 md:p-12 border border-gray-100">
+                    <h3 class="text-2xl font-bold text-brand-navy mb-6 text-center">
+                        なぜ、「フォームを意識」しても<br class="md:hidden">走りは変わらないのか？
+                    </h3>
+                    <p class="text-brand-dark/70 leading-loose mb-8 text-center">
+                        「腕をもっと振って」「背筋を伸ばして」「腰を高く」<br>
+                        ランニングの指導でよく耳にする言葉です。<br>
+                        しかし、言われた通りに意識しても、すぐに疲れたり、怪我をしてしまったりした経験はありませんか？<br><br>
+                        それは、あなたの努力不足ではありません。<br>
+                        <span class="font-bold text-brand-orange border-b-2 border-brand-orange">身体の機能（可動域や筋力バランス）が、その動きに対応できていないからです。</span>
+                    </p>
+                    
+                    <!-- Comparison Table -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <!-- Common -->
+                        <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-gray-300 relative overflow-hidden">
+                            <div class="absolute top-2 right-2 text-4xl text-gray-100 font-black z-0">OLD</div>
+                            <div class="relative z-10">
+                                <h4 class="text-sm font-bold text-gray-500 mb-2">一般的な指導（意識）</h4>
+                                <p class="font-bold text-lg mb-2">「もっと腕を振って！」</p>
+                                <div class="text-sm text-gray-600 bg-gray-100 p-3 rounded">
+                                    <span class="font-bold text-gray-800">結果：</span><br>
+                                    無理やり動かすため、すぐに疲れる。肩が凝る。意識が切れると元に戻る。
+                                </div>
+                            </div>
+                        </div>
+                        <!-- RUNCAMP -->
+                        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-brand-orange relative overflow-hidden transform md:-translate-y-2">
+                            <div class="absolute top-2 right-2 text-4xl text-orange-100 font-black z-0">NEW</div>
+                            <div class="relative z-10">
+                                <h4 class="text-sm font-bold text-brand-orange mb-2">RUNCAMP（機能改善）</h4>
+                                <p class="font-bold text-lg mb-2 text-brand-navy">「肩甲骨の可動域を広げる」</p>
+                                <div class="text-sm text-brand-dark/80 bg-orange-50 p-3 rounded">
+                                    <span class="font-bold text-brand-orange">結果：</span><br>
+                                    肩甲骨が動くようになり、<span class="font-bold border-b border-brand-orange">意識しなくても勝手に腕が振れる。</span>疲れない。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Training Emphasis -->
+            <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto mb-24 fade-up">
+                <div>
+                    <h3 class="text-2xl font-bold text-brand-navy mb-6">
+                        専属トレーナーがマンツーマンで<br>
+                        <span class="text-brand-orange border-b-4 border-brand-orange/20">あなたの身体を「機能改善」</span>
+                    </h3>
+                    <p class="text-brand-dark/70 leading-loose mb-6">
+                        一般的なランニングスクールとは異なり、RUNCAMPには<span class="font-bold">身体の専門家であるパーソナルトレーナー</span>が在籍しています。<br><br>
+                        グループレッスンでは見抜けない、一人ひとりの骨格の歪みや筋肉のクセを1on1で徹底分析。「なぜそのフォームになるのか」の根本原因を特定し、<span class="font-bold">あなた専用の改善プログラム</span>を提供します。<br>
+                        意識だけでは治らなかった癖も、機能からアプローチすることで自然と修正されていきます。
+                    </p>
+                </div>
+                <div class="bg-gray-100 rounded-lg p-8 relative">
+                    <img src="./assets/images/method1.jpg" alt="Personal Training Session" class="rounded shadow-lg w-full h-64 object-cover mb-4">
+                    <div class="absolute -bottom-4 -right-4 bg-brand-navy text-white p-4 rounded shadow-lg text-sm font-bold">
+                        <i class="fa-solid fa-user-doctor mr-2 text-brand-orange"></i> 1on1 パーソナル指導
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Merits -->
+            <div class="grid md:grid-cols-3 gap-8 mb-24 max-w-6xl mx-auto fade-up">
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto bg-brand-navy text-white rounded-full flex items-center justify-center text-3xl mb-4 shadow-lg">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-navy mb-2">怪我のリスク激減</h4>
+                    <p class="text-sm text-brand-dark/60 leading-relaxed">
+                        無理な動作を強いるのではなく、身体の構造通りに動かすため、膝や腰への負担が圧倒的に減ります。
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto bg-brand-orange text-white rounded-full flex items-center justify-center text-3xl mb-4 shadow-lg">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-navy mb-2">「楽に速く」走れる</h4>
+                    <p class="text-sm text-brand-dark/60 leading-relaxed">
+                        ブレーキとなる身体の詰まりを取り除くことで、同じエネルギーでも推進力が生まれ、楽にペースが上がります。
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto bg-brand-gold text-white rounded-full flex items-center justify-center text-3xl mb-4 shadow-lg">
+                        <i class="fa-solid fa-repeat"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-navy mb-2">後半もフォーム維持</h4>
+                    <p class="text-sm text-brand-dark/60 leading-relaxed">
+                        「意識」ではなく「機能」が変わるため、疲れて意識が朦朧とするレース後半でも、良い動きが再現されます。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4 Steps Flow -->
+            <div class="relative max-w-6xl mx-auto">
+                <h3 class="text-center text-2xl font-bold text-brand-navy mb-10 fade-up">機能を取り戻す4つのステップ</h3>
+                
+                <div class="grid md:grid-cols-4 gap-6 fade-up">
+                    <!-- Step 1 -->
+                    <div class="bg-white border border-gray-100 p-6 rounded-lg shadow-sm hover:shadow-lg transition group relative overflow-hidden h-full">
+                        <span class="absolute top-2 right-4 text-6xl font-black text-gray-100 -z-10 group-hover:text-brand-orange/10 transition">01</span>
+                        <div class="w-14 h-14 rounded-full bg-brand-navy/10 text-brand-navy flex items-center justify-center text-2xl mb-4 group-hover:bg-brand-orange group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-clipboard-user"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-brand-navy mb-2">コンディションチェック</h4>
+                        <p class="text-xs text-brand-dark/60 leading-relaxed">まずは自分の体の状態を客観的に把握します。感覚ではなく事実に基づいたスタートラインに立ちます。</p>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="bg-white border border-gray-100 p-6 rounded-lg shadow-sm hover:shadow-lg transition group relative overflow-hidden h-full">
+                        <span class="absolute top-2 right-4 text-6xl font-black text-gray-100 -z-10 group-hover:text-brand-orange/10 transition">02</span>
+                        <div class="w-14 h-14 rounded-full bg-brand-navy/10 text-brand-navy flex items-center justify-center text-2xl mb-4 group-hover:bg-brand-orange group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-brand-navy mb-2">総合能力チェック</h4>
+                        <p class="text-xs text-brand-dark/60 leading-relaxed">呼吸、体幹、脊柱可動域など、走りに直結する身体機能を徹底的にチェックし、乱れの原因を特定します。</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white border border-gray-100 p-6 rounded-lg shadow-sm hover:shadow-lg transition group relative overflow-hidden h-full">
+                        <span class="absolute top-2 right-4 text-6xl font-black text-gray-100 -z-10 group-hover:text-brand-orange/10 transition">03</span>
+                        <div class="w-14 h-14 rounded-full bg-brand-navy/10 text-brand-navy flex items-center justify-center text-2xl mb-4 group-hover:bg-brand-orange group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-dumbbell"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-brand-navy mb-2">改善エクササイズ提案</h4>
+                        <p class="text-xs text-brand-dark/60 leading-relaxed">特定された課題に対し、あなたに必要な改善エクササイズを提案。「走り」以外の時間で身体を変えます。</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-brand-navy p-6 rounded-lg shadow-lg text-white transform md:-translate-y-2 border-t-4 border-brand-orange relative overflow-hidden group h-full">
+                        <span class="absolute top-2 right-4 text-6xl font-black text-white/5 -z-10">04</span>
+                        <div class="w-14 h-14 rounded-full bg-white/20 text-brand-orange flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-person-running"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-brand-orange mb-2">ランニングエコノミー改善</h4>
+                        <p class="text-xs text-white/80 leading-relaxed">機能が整うことで、意識せずともフォームが改善。無駄なエネルギーを使わない、効率的な走りへ。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COACH Section -->
+    <section class="py-32 bg-white" id="coach">
+        <div class="container mx-auto px-6">
+            <div class="mb-20 text-center fade-up">
+                <span class="text-brand-orange font-en font-bold tracking-widest text-sm mb-2 block">COACH</span>
+                <h2 class="text-4xl md:text-5xl font-black font-en tracking-tighter text-brand-dark">PROFESSIONALS</h2>
+                <p class="mt-4 text-brand-dark/60 font-bold">あなたを支える2人のプロフェッショナル</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div class="group fade-up">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg mb-6">
+                        <img src="./assets/images/coach1.jpg" alt="大野 颯" class="w-full h-[400px] object-cover object-top transform group-hover:scale-105 transition duration-700 grayscale group-hover:grayscale-0">
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-brand-navy to-transparent p-6 pt-20"><span class="text-brand-orange font-en font-bold tracking-wider text-xs block mb-1">RUNNING COACH</span><h3 class="text-2xl font-bold text-white font-sans">大野 颯 <span class="text-sm font-normal font-en opacity-70 ml-2">Hayate Ohno</span></h3></div>
+                    </div>
+                    <div class="px-2">
+                        <p class="text-brand-orange font-bold text-sm mb-4"><i class="fa-solid fa-trophy mr-2"></i>富山マラソン2016優勝 / PB 2:20:45</p>
+                        <p class="text-brand-dark/70 leading-relaxed text-sm mb-6">元々は怪我に苦しんだ経験を持つランナー。自身の経験から「無理なく速くなる」独自のメソッドを開発。フォーム指導から練習メニュー作成まで、あなたの「走る」を徹底サポートします。</p>
+                        <div class="flex gap-4"><a href="https://www.instagram.com/hayateooono/" class="w-10 h-10 rounded-full bg-brand-gray text-brand-dark flex items-center justify-center hover:bg-brand-orange hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a><a href="https://www.youtube.com/@hayateooono" class="w-10 h-10 rounded-full bg-brand-gray text-brand-dark flex items-center justify-center hover:bg-brand-orange hover:text-white transition"><i class="fa-brands fa-youtube text-xl"></i></a></div>
+                    </div>
+                </div>
+                <div class="group fade-up" style="transition-delay: 0.2s;">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg mb-6">
+                        <img src="./assets/images/coach2.jpg" alt="仙福 太郎" class="w-full h-[400px] object-cover object-top transform group-hover:scale-105 transition duration-700 grayscale group-hover:grayscale-0">
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-brand-navy to-transparent p-6 pt-20"><span class="text-brand-orange font-en font-bold tracking-wider text-xs block mb-1">CONDITIONING COACH</span><h3 class="text-2xl font-bold text-white font-sans">仙福 太郎 <span class="text-sm font-normal font-en opacity-70 ml-2">Taro Senpuku</span></h3></div>
+                    </div>
+                    <div class="px-2">
+                        <p class="text-brand-orange font-bold text-sm mb-4"><i class="fa-solid fa-certificate mr-2"></i>日本スポーツ協会公認アスレティックトレーナー</p>
+                        <p class="text-brand-dark/70 leading-relaxed text-sm mb-6">体の不調を見抜くプロフェッショナル。8000回以上のセッション実績に基づき、「走る」だけでなく「走り続けられる体」を作るためのケア、トレーニング、ストレッチを指導します。</p>
+                        <div class="flex gap-4"><a href="#" class="w-10 h-10 rounded-full bg-brand-gray text-brand-dark flex items-center justify-center hover:bg-brand-orange hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICE Section -->
+    <section class="py-32 bg-white" id="service">
+        <div class="container mx-auto px-6">
+            <div class="mb-20 text-center fade-up"><span class="text-brand-orange font-en font-bold tracking-widest text-sm mb-2 block">SERVICE</span><h2 class="text-4xl md:text-5xl font-black font-en tracking-tighter text-brand-dark">PROGRAM</h2><p class="mt-4 text-brand-dark/60 font-bold">充実のサポート内容</p></div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+                
+                <!-- Card 1: Menu -->
+                <div onclick="openServiceModal('menu')" class="p-8 border border-gray-100 rounded-lg hover:shadow-2xl transition duration-300 group fade-up bg-white cursor-pointer relative overflow-hidden h-full flex flex-col">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-brand-orange transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
+                    <i class="fa-solid fa-list-check text-4xl text-brand-orange mb-6 group-hover:scale-110 transition-transform origin-left"></i>
+                    <h3 class="font-bold text-lg mb-3 group-hover:text-brand-orange transition-colors">個別練習メニュー作成</h3>
+                    <p class="text-sm text-brand-dark/60 leading-relaxed mb-6 flex-grow">目標や生活スタイルに合わせた、あなただけの最適解を提案。</p>
+                    <div class="mt-auto text-brand-orange font-bold text-sm flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
+                        詳しく見る <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Card 2: EX Video -->
+                <div onclick="openServiceModal('ex')" class="p-8 border border-gray-100 rounded-lg hover:shadow-2xl transition duration-300 group fade-up bg-white cursor-pointer relative overflow-hidden h-full flex flex-col">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-brand-orange transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fa-solid fa-child-reaching text-4xl text-brand-orange group-hover:scale-110 transition-transform origin-left"></i>
+                        <span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-full animate-pulse">動画あり</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-3 group-hover:text-brand-orange transition-colors">フォーム改善EX動画</h3>
+                    <p class="text-sm text-brand-dark/60 leading-relaxed mb-6 flex-grow">「動き作り」に特化した動画が見放題。隙間時間で効率よく。</p>
+                    <div class="mt-auto text-brand-orange font-bold text-sm flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
+                        サンプルを見る <i class="fa-regular fa-circle-play text-lg"></i>
+                    </div>
+                </div>
+
+                <!-- Card 3: Chat -->
+                <div onclick="openServiceModal('chat')" class="p-8 border border-gray-100 rounded-lg hover:shadow-2xl transition duration-300 group fade-up bg-white cursor-pointer relative overflow-hidden h-full flex flex-col">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-brand-orange transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
+                    <i class="fa-solid fa-comments text-4xl text-brand-orange mb-6 group-hover:scale-110 transition-transform origin-left"></i>
+                    <h3 class="font-bold text-lg mb-3 group-hover:text-brand-orange transition-colors">無制限チャット相談</h3>
+                    <p class="text-sm text-brand-dark/60 leading-relaxed mb-6 flex-grow">痛みや道具の悩みなど、いつでもプロに質問可能です。</p>
+                    <div class="mt-auto text-brand-orange font-bold text-sm flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
+                        詳しく見る <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Card 4: Live -->
+                <div onclick="openServiceModal('live')" class="p-8 border border-gray-100 rounded-lg hover:shadow-2xl transition duration-300 group fade-up bg-white cursor-pointer relative overflow-hidden h-full flex flex-col">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-brand-orange transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fa-solid fa-podcast text-4xl text-brand-orange group-hover:scale-110 transition-transform origin-left"></i>
+                        <span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-full animate-pulse">動画あり</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-3 group-hover:text-brand-orange transition-colors">LIVE配信（月2回）</h3>
+                    <p class="text-sm text-brand-dark/60 leading-relaxed mb-6 flex-grow">月2回のライブ配信。座学やQ&Aで、遠方にいても直接指導を受けている感覚に。</p>
+                    <div class="mt-auto text-brand-orange font-bold text-sm flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
+                        サンプルを見る <i class="fa-regular fa-circle-play text-lg"></i>
+                    </div>
+                </div>
+
+                <!-- Card 5: Community -->
+                <div onclick="openServiceModal('community')" class="p-8 border border-gray-100 rounded-lg hover:shadow-2xl transition duration-300 group fade-up bg-white cursor-pointer relative overflow-hidden h-full flex flex-col">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-brand-orange transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
+                    <i class="fa-brands fa-slack text-4xl text-brand-orange mb-6 group-hover:scale-110 transition-transform origin-left"></i>
+                    <h3 class="font-bold text-lg mb-3 group-hover:text-brand-orange transition-colors">Slackコミュニティ</h3>
+                    <p class="text-sm text-brand-dark/60 leading-relaxed mb-6 flex-grow">会員限定のコミュニティ。練習日誌を通じてモチベーション維持。</p>
+                    <div class="mt-auto text-brand-orange font-bold text-sm flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
+                        詳しく見る <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Card 6: Zoom -->
+                <div onclick="openServiceModal('zoom')" class="p-8 border border-gray-100 rounded-lg hover:shadow-2xl transition duration-300 group fade-up bg-white cursor-pointer relative overflow-hidden h-full flex flex-col">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-brand-orange transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
+                    <i class="fa-solid fa-headset text-4xl text-brand-orange mb-6 group-hover:scale-110 transition-transform origin-left"></i>
+                    <h3 class="font-bold text-lg mb-3 group-hover:text-brand-orange transition-colors">個別コンサルティング(作戦会議)</h3>
+                    <p class="text-sm text-brand-dark/60 leading-relaxed mb-6 flex-grow">定期的な直接指導。フォームチェックや進捗確認をマンツーマンで。</p>
+                    <div class="mt-auto text-brand-orange font-bold text-sm flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
+                        詳しく見る <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Template -->
+    <div id="serviceModal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Background backdrop -->
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity backdrop-blur-sm" onclick="closeServiceModal()"></div>
+
+        <div class="fixed inset-0 z-10 overflow-y-auto" onclick="closeServiceModal()">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-2xl border-t-4 border-brand-orange" onclick="event.stopPropagation()">
+                    
+                    <!-- Close Button -->
+                    <div class="absolute top-0 right-0 pt-4 pr-4 z-50">
+                        <button type="button" class="rounded-full bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-orange" onclick="closeServiceModal()">
+                            <span class="sr-only">Close</span>
+                            <i class="fa-solid fa-xmark text-2xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                        <div class="sm:flex sm:items-start">
+                            <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
+                                <h3 class="text-2xl font-bold leading-6 text-brand-navy mb-4" id="modal-title">Service Title</h3>
+                                
+                                <!-- Content Container -->
+                                <div class="mt-2">
+                                    <!-- Video/Image Placeholder -->
+                                    <div id="modal-media" class="w-full aspect-video bg-gray-100 rounded-lg mb-6 flex items-center justify-center overflow-hidden relative group">
+                                        <!-- Content will be injected here -->
+                                        <i class="fa-solid fa-spinner fa-spin text-4xl text-brand-orange"></i>
+                                    </div>
+                                    
+                                    <div class="text-sm text-gray-600 space-y-4" id="modal-description">
+                                        <!-- Description will be injected here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Modal Footer -->
+                    <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+                        <a href="#contact" onclick="closeServiceModal()" class="inline-flex w-full justify-center rounded-full bg-brand-orange px-8 py-3 text-sm font-bold text-white shadow-sm hover:bg-orange-600 sm:ml-3 sm:w-auto items-center gap-2 transform hover:scale-105 transition">
+                            <i class="fa-brands fa-line"></i> 無料体験へ進む
+                        </a>
+                        <button type="button" class="mt-3 inline-flex w-full justify-center rounded-full bg-white px-8 py-3 text-sm font-bold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto" onclick="closeServiceModal()">閉じる</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLAN Section -->
+    <section class="py-32 bg-brand-navy text-white relative overflow-hidden" id="plan">
+        <div class="absolute inset-0 opacity-10 bg-[url('./assets/images/bg1.png')]"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="mb-20 text-center fade-up">
+                <span class="text-brand-orange font-en font-bold tracking-widest text-sm mb-2 block">PLAN</span>
+                <h2 class="text-4xl md:text-5xl font-black font-en tracking-tighter">PRICE & PLANS</h2>
+                <p class="mt-4 text-white/60 font-bold">選べる3つのプラン</p>
+            </div>
+            <div class="overflow-x-auto pb-8 fade-up">
+                <div class="min-w-[900px]">
+                    <div class="grid grid-cols-4 gap-4 text-sm md:text-base items-stretch">
+                        <!-- Comparison Labels -->
+                        <div class="col-span-1 py-6 pr-4 flex flex-col">
+                            <div class="h-32 mb-4 flex items-end pb-4 border-b border-transparent">
+                                <span class="font-bold text-brand-orange text-lg">比較項目</span>
+                            </div>
+                            <div class="space-y-2 flex-1">
+                                <div class="h-16 flex items-center font-bold text-white/60 border-b border-white/10">オンラインコミュニティ</div>
+                                <div class="h-16 flex items-center font-bold text-white/60 border-b border-white/10">動画コンテンツ</div>
+                                <div class="h-16 flex items-center font-bold text-white/60 border-b border-white/10">ライブ配信(月2回)</div>
+                                <div class="h-16 flex items-center font-bold text-white/60 border-b border-white/10">リアル練習会</div>
+                                <div class="h-16 flex items-center font-bold text-white/60 border-b border-white/10">ランニングセミナー(不定期)</div>
+                                <div class="h-16 flex items-center font-bold text-white/60 border-b border-white/10">練習メニュー</div>
+                                <div class="h-16 flex items-center font-bold text-white/60 border-b border-white/10">フォーム改善エクササイズ</div>
+                                <div class="h-16 flex items-center font-bold text-white/60 border-b border-white/10">LINEチャット相談</div>
+                                <div class="h-16 flex items-center font-bold text-white/60 border-b border-white/10">コンディションチェック</div>
+                                <div class="h-16 flex items-center font-bold text-white/60 border-b border-white/10 leading-tight">個別コンサルティング<br>(作戦会議)</div>
+                                <div class="h-20 flex items-center font-bold text-white/60">月額料金 (税込)</div>
+                            </div>
+                        </div>
+
+                        <!-- STARTER PLAN -->
+                        <div class="col-span-1 bg-white text-brand-dark rounded-lg p-6 border-4 border-brand-orange/50 transition duration-300 relative group flex flex-col">
+                            <div class="h-32 text-center border-b border-gray-200 mb-4 flex flex-col justify-end pb-4">
+                                <h3 class="text-xl font-black font-en text-brand-orange mb-1">STARTER</h3>
+                                <p class="text-xs text-brand-dark/80 mb-2 font-bold">コミュニティ</p>
+                                <p class="text-[10px] text-brand-dark/70 leading-tight">仲間が欲しい<br>楽しく続けたい</p>
+                            </div>
+                            <div class="space-y-2 text-center flex-1">
+                                <!-- 1. オンラインコミュニティ -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-gray-200"><i class="fa-regular fa-circle text-brand-orange text-lg mb-1"></i><span class="text-[10px] font-bold">全員参加</span></div>
+                                <!-- 2. 動画コンテンツ -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-gray-200"><i class="fa-regular fa-circle text-brand-orange text-lg mb-1"></i><span class="text-[10px] font-bold">見放題</span></div>
+                                <!-- 3. ライブ配信 -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-gray-200"><i class="fa-regular fa-circle text-brand-orange text-lg mb-1"></i><span class="text-[10px] font-bold">参加</span></div>
+                                <!-- 4. リアル練習会 -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-gray-200">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-brand-orange">△</span><span class="text-[10px] font-bold text-brand-dark/60 ml-1">有料</span>
+                                    </div>
+                                    <span class="text-[9px] text-brand-orange font-bold mt-0.5">※会員割引</span>
+                                </div>
+                                <!-- 5. ランニングセミナー -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-gray-200">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-brand-orange">△</span><span class="text-[10px] font-bold text-brand-dark/60 ml-1">有料</span>
+                                    </div>
+                                    <span class="text-[9px] text-brand-orange font-bold mt-0.5">※会員割引</span>
+                                </div>
+                                <!-- 6. 練習メニュー -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-gray-200"><span class="text-lg font-bold text-brand-dark/40">ー</span></div>
+                                <!-- 7. フォーム改善EX -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-gray-200"><span class="text-lg font-bold text-brand-dark/40">ー</span></div>
+                                <!-- 8. LINEチャット相談 -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-gray-200"><span class="text-lg font-bold text-brand-dark/40">ー</span></div>
+                                <!-- 9. コンディションチェック -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-gray-200"><span class="text-lg font-bold text-brand-dark/40">ー</span></div>
+                                <!-- 10. 個別コンサルティング(作戦会議) -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-gray-200">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-brand-orange">△</span><span class="text-[10px] font-bold text-brand-dark/60 ml-1">作戦会議</span>
+                                    </div>
+                                    <span class="text-[9px] text-brand-dark/60 font-bold mt-0.5">30分5,000円</span>
+                                </div>
+                                
+                                <div class="h-20 flex flex-col items-center justify-center"><span class="text-[10px] text-brand-dark/50 mb-1">月額</span><div class="text-2xl font-bold font-en text-brand-dark">3,300<span class="text-sm">円</span></div></div>
+                            </div>
+                        </div>
+
+                        <!-- STANDARD PLAN -->
+                        <div class="col-span-1 bg-brand-orange text-white rounded-lg p-6 shadow-2xl relative z-10 flex flex-col border-2 border-white/20">
+                            <div class="absolute top-3 left-1/2 transform -translate-x-1/2 bg-white text-brand-orange text-[10px] font-bold px-3 py-0.5 rounded-full shadow-sm whitespace-nowrap border border-brand-orange">RECOMMENDED</div>
+                            <div class="h-32 text-center border-b border-white/20 mb-4 flex flex-col justify-end pb-4 pt-4">
+                                <h3 class="text-xl font-black font-en mb-1">STANDARD</h3>
+                                <p class="text-xs text-white/90 mb-2 font-bold">スクール</p>
+                                <p class="text-[10px] text-white/80 leading-tight">練習方法を知りたい<br>正しく努力したい</p>
+                            </div>
+                            <div class="space-y-2 text-center flex-1">
+                                <!-- 1. オンラインコミュニティ -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-regular fa-circle text-lg mb-1"></i><span class="text-[10px] font-bold">全員参加</span></div>
+                                <!-- 2. 動画コンテンツ -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-regular fa-circle text-lg mb-1"></i><span class="text-[10px] font-bold">見放題</span></div>
+                                <!-- 3. ライブ配信 -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-regular fa-circle text-lg mb-1"></i><span class="text-[10px] font-bold">参加</span></div>
+                                <!-- 4. リアル練習会 -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-white">△</span><span class="text-[10px] font-bold text-white/80 ml-1">有料</span>
+                                    </div>
+                                    <span class="text-[9px] text-white/90 font-bold mt-0.5 bg-white/20 px-1 rounded">※会員割引</span>
+                                </div>
+                                <!-- 5. ランニングセミナー -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-white">△</span><span class="text-[10px] font-bold text-white/80 ml-1">有料</span>
+                                    </div>
+                                    <span class="text-[9px] text-white/90 font-bold mt-0.5 bg-white/20 px-1 rounded">※会員割引</span>
+                                </div>
+                                <!-- 6. 練習メニュー -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-regular fa-circle text-lg mb-1"></i><span class="text-[10px] font-bold">テンプレ</span></div>
+                                <!-- 7. フォーム改善EX -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-regular fa-circle text-lg mb-1"></i><span class="text-[10px] font-bold">テンプレ</span></div>
+                                <!-- 8. LINEチャット相談 -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-white">△</span><span class="text-[10px] font-bold text-white/80 ml-1">制限あり</span>
+                                    </div>
+                                    <span class="text-[9px] text-white/90 font-bold mt-0.5 bg-white/20 px-1 rounded">ライブで回答</span>
+                                </div>
+                                <!-- 9. コンディションチェック -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><span class="text-lg font-bold text-white/60">ー</span></div>
+                                <!-- 10. 個別コンサルティング(作戦会議) -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-white">△</span><span class="text-[10px] font-bold text-white/80 ml-1">作戦会議</span>
+                                    </div>
+                                    <span class="text-[9px] text-white/90 font-bold mt-0.5 bg-white/20 px-1 rounded">30分5,000円</span>
+                                </div>
+                                
+                                <div class="h-20 flex flex-col items-center justify-center"><span class="text-xs text-white/80 mb-1">月額</span><div class="text-3xl font-bold font-en">5,500<span class="text-sm">円</span></div></div>
+                            </div>
+                        </div>
+
+                        <!-- PREMIUM PLAN -->
+                        <div class="col-span-1 bg-gradient-to-b from-brand-navy to-brand-dark text-white rounded-lg p-6 shadow-2xl relative z-10 flex flex-col border-4 border-brand-gold transition duration-300 transform hover:scale-[1.01]">
+                            <div class="h-32 text-center border-b border-white/20 mb-4 flex flex-col justify-end pb-4">
+                                <h3 class="text-3xl font-black font-en mb-1 text-brand-gold drop-shadow-md tracking-wider">PREMIUM</h3>
+                                <p class="text-xs text-white/90 mb-2 font-bold">ラボ - PREMIUM LAB -</p>
+                                <p class="text-[10px] text-white/90 leading-tight">徹底管理されたい<br>限界を超えたい</p>
+                            </div>
+                            <div class="space-y-2 text-center flex-1">
+                                <!-- 1. オンラインコミュニティ -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-solid fa-circle-check text-xl mb-1 text-brand-gold"></i><span class="text-[10px] font-bold">全員参加</span></div>
+                                <!-- 2. 動画コンテンツ -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-solid fa-circle-check text-xl mb-1 text-brand-gold"></i><span class="text-[10px] font-bold">見放題</span></div>
+                                <!-- 3. ライブ配信 -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-solid fa-circle-check text-xl mb-1 text-brand-gold"></i><span class="text-[10px] font-bold">参加</span></div>
+                                <!-- 4. リアル練習会 -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20">
+                                    <div class="flex items-center">
+                                        <i class="fa-solid fa-circle-check text-xl text-brand-gold"></i>
+                                        <span class="text-sm font-black text-brand-gold ml-1 tracking-wide">無料</span>
+                                    </div>
+                                    <span class="text-[9px] font-bold text-white/90 mt-0.5 bg-brand-gold/40 px-1.5 py-0.5 rounded shadow-sm">通常2,000円前後が0円</span>
+                                </div>
+                                <!-- 5. ランニングセミナー -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20">
+                                    <div class="flex items-center">
+                                        <i class="fa-solid fa-circle-check text-xl text-brand-gold"></i>
+                                        <span class="text-sm font-black text-brand-gold ml-1 tracking-wide">無料</span>
+                                    </div>
+                                    <span class="text-[9px] font-bold text-white/90 mt-0.5 bg-brand-gold/40 px-1.5 py-0.5 rounded shadow-sm">通常2,000円前後が0円</span>
+                                </div>
+                                <!-- 6. 練習メニュー -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-solid fa-circle-check text-xl mb-1 text-brand-gold"></i><span class="text-[10px] font-bold">個別調整</span></div>
+                                <!-- 7. フォーム改善EX -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-solid fa-circle-check text-xl mb-1 text-brand-gold"></i><span class="text-[10px] font-bold">個別作成</span></div>
+                                <!-- 8. LINEチャット相談 -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-solid fa-circle-check text-xl mb-1 text-brand-gold"></i><span class="text-[10px] font-bold">個別DM</span></div>
+                                <!-- 9. コンディションチェック -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-solid fa-circle-check text-xl mb-1 text-brand-gold"></i><span class="text-[10px] font-bold">実施</span></div>
+                                <!-- 10. 個別コンサルティング(作戦会議) -->
+                                <div class="h-16 flex flex-col items-center justify-center border-b border-white/20"><i class="fa-solid fa-circle-check text-xl mb-1 text-brand-gold"></i><span class="text-[10px] font-bold">月2回</span></div>
+                                
+                                <div class="h-20 flex flex-col items-center justify-center">
+                                    <span class="text-xs text-white/80 mb-1">月額</span>
+                                    <div class="text-4xl font-black font-en text-brand-gold">15,000<span class="text-lg">円</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-gray-50" id="faq">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="mb-16 text-center fade-up">
+                <span class="text-brand-orange font-en font-bold tracking-widest text-sm mb-2 block">FAQ</span>
+                <h2 class="text-3xl md:text-4xl font-black font-en tracking-tighter text-brand-dark">よくある質問</h2>
+            </div>
+            <div class="space-y-4 fade-up">
+                <!-- FAQ 1 -->
+                <details class="bg-white rounded-lg shadow-sm border border-gray-100 group">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-brand-navy">
+                        <span>初心者でもついていけますか？</span>
+                        <span class="transition group-open:rotate-180 text-brand-orange"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-brand-dark/70 text-sm mt-2 px-6 pb-6 leading-relaxed">
+                        はい、全く問題ありません。RUNCAMPでは一人ひとりの走力や生活スタイル、目標に合わせて個別でメニューを調整します。無理なく自分のペースでステップアップできる環境が整っています。
+                    </div>
+                </details>
+                <!-- FAQ 2 -->
+                <details class="bg-white rounded-lg shadow-sm border border-gray-100 group">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-brand-navy">
+                        <span>地方に住んでいますが参加できますか？</span>
+                        <span class="transition group-open:rotate-180 text-brand-orange"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-brand-dark/70 text-sm mt-2 px-6 pb-6 leading-relaxed">
+                        もちろんです。オンラインでのメニュー提供、LINEチャット相談、ライブ配信、動画コンテンツなど、オンラインでのサポートが非常に充実しているため、全国どこからでも同じ質の指導を受けられます。
+                    </div>
+                </details>
+                <!-- FAQ 3 -->
+                <details class="bg-white rounded-lg shadow-sm border border-gray-100 group">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-brand-navy">
+                        <span>現在怪我をして痛いところがあるのですが…</span>
+                        <span class="transition group-open:rotate-180 text-brand-orange"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-brand-dark/70 text-sm mt-2 px-6 pb-6 leading-relaxed">
+                        身体の専門家であるコンディショニングコーチ（仙福）が在籍しているのがRUNCAMPの強みです。痛みの原因を特定し、怪我からの復帰に向けたメニューや、痛みを防ぐためのフォーム改善エクササイズを中心にサポートします。まずはご相談ください。
+                    </div>
+                </details>
+                <!-- FAQ 4 -->
+                <details class="bg-white rounded-lg shadow-sm border border-gray-100 group">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-brand-navy">
+                        <span>プランの変更や退会はいつでもできますか？</span>
+                        <span class="transition group-open:rotate-180 text-brand-orange"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-brand-dark/70 text-sm mt-2 px-6 pb-6 leading-relaxed">
+                        はい、プランの変更や退会は月単位でいつでも可能です。縛り期間などは設けておりませんので、ご自身のスケジュールや目標に合わせて柔軟にご利用いただけます。
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contact Section -->
+    <section class="py-24 bg-brand-orange text-white text-center relative overflow-hidden" id="contact">
+        <div class="absolute inset-0 bg-[url('./assets/images/bg1.png')] opacity-10"></div>
+        <div class="container mx-auto px-6 relative z-10 fade-up">
+            <h2 class="text-3xl md:text-5xl font-black mb-6">さあ、新しい景色を見に行こう。</h2>
+            <p class="text-white/90 font-bold mb-10 max-w-2xl mx-auto leading-relaxed">
+                「もっと速くなりたい」「怪我なく楽しく走りたい」<br>
+                あなたのその想いを、私たちが全力でサポートします。<br>
+                まずはLINEで、あなたの現状と目標をお聞かせください。
+            </p>
+            <a href="#" class="inline-flex items-center justify-center gap-3 bg-white text-brand-orange font-bold text-lg px-10 py-5 rounded-full shadow-xl hover:shadow-2xl hover:scale-105 transition duration-300">
+                <i class="fa-brands fa-line text-2xl text-[#06C755]"></i> LINEで無料相談する
+            </a>
+            <p class="text-xs text-white/80 mt-4">※登録後、すぐに無料ヒアリングシートが届きます。</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy text-white/60 py-12 border-t border-white/10 text-sm">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="font-en font-black text-2xl text-white tracking-tighter mb-4 block">RUNCAMP</span>
+                    <p class="mb-6 leading-relaxed">
+                        ランニングをもっと夢中に。<br>
+                        プロの指導と仲間の力で、自己ベスト更新をサポートする大人のランニングコミュニティ。
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/hayateooono/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-orange hover:text-white transition">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@hayateooono" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-orange hover:text-white transition">
+                            <i class="fa-brands fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 font-en tracking-widest text-xs">MENU</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#concept" class="hover:text-brand-orange transition">CONCEPT</a></li>
+                        <li><a href="#method" class="hover:text-brand-orange transition">METHOD</a></li>
+                        <li><a href="#service" class="hover:text-brand-orange transition">SERVICE</a></li>
+                        <li><a href="#plan" class="hover:text-brand-orange transition">PLAN</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 font-en tracking-widest text-xs">INFO</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-brand-orange transition">運営会社</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition">利用規約</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition">プライバシーポリシー</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition">特定商取引法に基づく表記</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-8 border-t border-white/10 text-xs font-en tracking-widest">
+                &copy; 2026 RUNCAMP. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Simple Scroll Animation Script & Modal Logic -->
+    <script>
+        // Modal Data
+        const serviceData = {
+            'menu': {
+                title: '個別練習メニュー作成',
+                media: '<img src="./assets/images/service1.jpg" class="w-full h-full object-cover">',
+                desc: '<p class="font-bold text-brand-navy mb-2">「今日は何をすればいい？」の迷いをゼロに。</p><p>あなたの現在の走力、目標（サブ3、サブ4、完走など）、生活スタイル（練習できる頻度や時間）をヒアリングし、プロのコーチがオーダーメイドでメニューを作成します。「頑張りすぎる」ことも「サボりすぎる」こともなく、着実に積み上げられるプランです。</p>'
+            },
+            'ex': {
+                title: 'フォーム改善EX動画',
+                media: '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/zM7eN5uY4gE?si=demo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>',
+                desc: '<p class="font-bold text-brand-navy mb-2">走る前の「5分」で走りが変わる。</p><p>仙福トレーナー監修の「動き作り」動画が見放題です。股関節の可動域を広げるストレッチや、体幹にスイッチを入れるエクササイズなど、スマホがあればどこでも実践可能。「ただ走るだけ」から「機能を使って走る」へシフトしましょう。</p>'
+            },
+            'chat': {
+                title: 'LINEチャット相談',
+                media: '<img src="./assets/images/service2.jpg" class="w-full h-full object-cover">',
+                desc: '<p class="font-bold text-brand-navy mb-2">24時間いつでも質問OK。</p><p>「膝に違和感がある」「シューズ選びで迷っている」「雨の日の練習はどうすれば？」など、些細な疑問もすぐに解決できます。プロのコーチとトレーナーが直接回答するため、ネットの不確かな情報に惑わされることがなくなります。</p>'
+            },
+            'live': {
+                title: 'LIVE配信（月2回）',
+                media: '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/S3_S7c6zI_I?si=demo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>',
+                desc: '<p class="font-bold text-brand-navy mb-2">オンラインでも「直接指導」の熱量を。</p><p>月2回開催される限定ライブ配信では、ランニング理論の座学や、その場でのQ&Aセッションを行います。アーカイブも残るため、リアルタイムで参加できなくても安心。ラジオ感覚で学びを深めることができます。</p>'
+            },
+            'community': {
+                title: 'Slackコミュニティ',
+                media: '<img src="./assets/images/service3.jpg" class="w-full h-full object-cover">',
+                desc: '<p class="font-bold text-brand-navy mb-2">全国の仲間と励まし合う場所。</p><p>日々の練習日誌を投稿し、スタンプやコメントで称え合います。「今日は雨だけどみんな走ってるから頑張ろう」と思える環境が、継続の最大の武器になります。ROM専（見るだけ）でもOKです。</p>'
+            },
+            'zoom': {
+                title: '個別コンサルティング(作戦会議)',
+                media: '<img src="./assets/images/service4.jpg" class="w-full h-full object-cover">',
+                desc: '<p class="font-bold text-brand-navy mb-2">画面越しにフォームと身体をチェック。</p><p>定期的なビデオ通話で、フォームのチェックやトレーニングの進捗確認を行います。文章だけでは伝えにくい感覚的な部分も、対話を通じてすり合わせることで、迷いなく練習に取り組めます。（Premiumプラン・有料オプション）</p>'
+            }
+        };
+
+        function openServiceModal(type) {
+            const modal = document.getElementById('serviceModal');
+            const title = document.getElementById('modal-title');
+            const media = document.getElementById('modal-media');
+            const desc = document.getElementById('modal-description');
+            const data = serviceData[type];
+
+            if (data) {
+                title.textContent = data.title;
+                media.innerHTML = data.media;
+                desc.innerHTML = data.desc;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+        }
+
+        function closeServiceModal() {
+            const modal = document.getElementById('serviceModal');
+            const media = document.getElementById('modal-media');
+            
+            modal.classList.add('hidden');
+            media.innerHTML = ''; // Stop video playback by removing iframe
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // ... existing observer code ...
+            const fadeElements = document.querySelectorAll('.fade-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+            fadeElements.forEach(element => observer.observe(element));
+
+            // ... existing story slider code ...
+            const storyContainer = document.getElementById('storyContainer');
+            const progressBar = document.getElementById('storyProgressBar');
+            const cards = document.querySelectorAll('.story-card');
+            const prevBtn = document.getElementById('storyPrevBtn');
+            const nextBtn = document.getElementById('storyNextBtn');
+            const restartBtn = document.getElementById('restartBtn');
+
+            if (storyContainer && progressBar) {
+                const updateProgressAndFocus = () => {
+                    const scrollLeft = storyContainer.scrollLeft;
+                    const scrollWidth = storyContainer.scrollWidth - storyContainer.clientWidth;
+                    const progress = (scrollLeft / scrollWidth) * 100;
+                    progressBar.style.width = `${progress}%`;
+
+                    // Update focus effect
+                    cards.forEach(card => {
+                        const cardRect = card.getBoundingClientRect();
+                        const containerRect = storyContainer.getBoundingClientRect();
+                        
+                        // Check if card is roughly centered
+                        const isCentered = (cardRect.left >= containerRect.left - cardRect.width * 0.2 && cardRect.right <= containerRect.right + cardRect.width * 0.2);
+
+                        if (isCentered) {
+                            card.classList.add('in-view');
+                        } else {
+                            card.classList.remove('in-view');
+                        }
+                    });
+                };
+                
+                storyContainer.addEventListener('scroll', updateProgressAndFocus);
+                updateProgressAndFocus(); // Initial check
+
+                if (prevBtn && nextBtn) {
+                    const scrollCard = (direction) => {
+                        const cardWidth = cards.length > 0 ? cards[0].offsetWidth : 450;
+                        const gap = window.innerWidth >= 768 ? 48 : 24;
+                        const scrollAmount = cardWidth + gap;
+
+                        if (direction === 'prev') {
+                            storyContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                        } else {
+                            storyContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                        }
+                    };
+
+                    prevBtn.addEventListener('click', () => scrollCard('prev'));
+                    nextBtn.addEventListener('click', () => scrollCard('next'));
+                }
+                
+                if (restartBtn) {
+                    restartBtn.addEventListener('click', () => storyContainer.scrollTo({ left: 0, behavior: 'smooth' }));
+                }
+            }
+        });
+    </script>
+</body>
+</html>
