@@ -41,6 +41,7 @@
                         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                         'fade-in': 'fadeIn 0.3s ease-out forwards',
                         'zoom-in': 'zoomIn 0.3s ease-out forwards',
+                        'bounce-slight': 'bounceSlight 2s infinite',
                     },
                     keyframes: {
                         kenBurns: {
@@ -61,6 +62,10 @@
                         zoomIn: {
                             '0%': { opacity: '0', transform: 'scale(0.95)' },
                             '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        bounceSlight: {
+                            '0%, 100%': { transform: 'translateY(-5%)' },
+                            '50%': { transform: 'translateY(0)' },
                         }
                     }
                 }
@@ -186,31 +191,41 @@
         }
     </style>
 </head>
-<body class="text-brand-dark bg-white pb-20 md:pb-0">
+<body class="text-brand-dark bg-white pb-20 md:pb-0 relative">
 
     <!-- Header -->
     <header class="fixed w-full z-50 bg-white/0 transition-all duration-300 group hover:bg-white/95 hover:backdrop-blur-sm border-b border-transparent hover:border-gray-100" id="header">
-        <div class="container mx-auto px-6 py-6 flex justify-between items-center">
+        <div class="container mx-auto px-6 py-4 md:py-6 flex justify-between items-center">
             <a href="#" class="flex items-center gap-2 relative z-50">
                 <span class="font-en font-black text-2xl tracking-tighter text-white group-hover:text-brand-dark transition-colors duration-300">RUNCAMP</span>
             </a>
             
-            <!-- Desktop Nav -->
-            <nav class="hidden lg:flex items-center gap-6 font-bold text-[10px] xl:text-xs tracking-widest font-en relative z-50">
-                <a href="#concept" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">CONCEPT</a>
-                <a href="#voice" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">VOICE</a>
-                <a href="#story" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">STORY</a>
-                <a href="#method" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">METHOD</a>
-                <a href="#coach" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">COACH</a>
-                <a href="#members" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">MEMBERS</a>
-                <a href="#service" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">SERVICE</a>
-                <a href="#plan" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">PLAN</a>
-            </nav>
+            <!-- Desktop Nav & Action Button -->
+            <div class="hidden lg:flex items-center gap-8 relative z-50">
+                <nav class="flex items-center gap-6 font-bold text-[10px] xl:text-xs tracking-widest font-en">
+                    <a href="#concept" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">CONCEPT</a>
+                    <a href="#voice" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">VOICE</a>
+                    <a href="#story" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">STORY</a>
+                    <a href="#method" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">METHOD</a>
+                    <a href="#coach" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">COACH</a>
+                    <a href="#service" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">SERVICE</a>
+                    <a href="#plan" class="text-white/80 hover:text-brand-orange group-hover:text-brand-dark group-hover:hover:text-brand-orange transition-colors">PLAN</a>
+                </nav>
+                <a href="https://lin.ee/6eduO8b" target="_blank" rel="noopener noreferrer" class="bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-xs px-5 py-2.5 rounded-full transition-transform hover:scale-105 flex items-center gap-2 shadow-md">
+                    <i class="fa-brands fa-line text-lg"></i> 無料体験へ
+                </a>
+            </div>
         </div>
         
         <!-- Header Background Overlay -->
         <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-transparent pointer-events-none transition-opacity duration-300 group-hover:opacity-0"></div>
     </header>
+
+    <!-- Floating LINE Button (Always visible on bottom right) -->
+    <a href="https://lin.ee/6eduO8b" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 bg-[#06C755] hover:bg-[#05b34c] text-white rounded-full shadow-2xl flex items-center justify-center pl-4 pr-5 py-3 md:pl-5 md:pr-6 md:py-4 group hover:scale-105 transition-all duration-300 border-2 border-white/50 hover:border-white animate-bounce-slight">
+        <i class="fa-brands fa-line text-2xl md:text-3xl mr-2"></i>
+        <span class="font-bold text-xs md:text-sm tracking-wide shadow-sm">LINEで申し込む</span>
+    </a>
 
     <!-- Hero Section -->
     <section class="relative h-screen w-full overflow-hidden bg-brand-navy">
@@ -727,17 +742,14 @@
                     </div>
                 </div>
 
-                <!-- Card 2: EX Video -->
+                <!-- Card 2: EX -->
                 <div onclick="openServiceModal('ex')" class="p-8 border border-gray-100 rounded-lg hover:shadow-2xl transition duration-300 group fade-up bg-white cursor-pointer relative overflow-hidden h-full flex flex-col">
                     <div class="absolute top-0 left-0 w-1 h-full bg-brand-orange transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <i class="fa-solid fa-child-reaching text-4xl text-brand-orange group-hover:scale-110 transition-transform origin-left"></i>
-                        <span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-full animate-pulse">動画あり</span>
-                    </div>
-                    <h3 class="font-bold text-lg mb-3 group-hover:text-brand-orange transition-colors">フォーム改善EX動画</h3>
+                    <i class="fa-solid fa-child-reaching text-4xl text-brand-orange mb-6 group-hover:scale-110 transition-transform origin-left"></i>
+                    <h3 class="font-bold text-lg mb-3 group-hover:text-brand-orange transition-colors">フォーム改善エクササイズ</h3>
                     <p class="text-sm text-brand-dark/60 leading-relaxed mb-6 flex-grow">「動き作り」に特化した動画が見放題。隙間時間で効率よく。</p>
                     <div class="mt-auto text-brand-orange font-bold text-sm flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
-                        サンプルを見る <i class="fa-regular fa-circle-play text-lg"></i>
+                        詳しく見る <i class="fa-solid fa-arrow-right"></i>
                     </div>
                 </div>
 
@@ -755,14 +767,11 @@
                 <!-- Card 4: Live -->
                 <div onclick="openServiceModal('live')" class="p-8 border border-gray-100 rounded-lg hover:shadow-2xl transition duration-300 group fade-up bg-white cursor-pointer relative overflow-hidden h-full flex flex-col">
                     <div class="absolute top-0 left-0 w-1 h-full bg-brand-orange transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <i class="fa-solid fa-podcast text-4xl text-brand-orange group-hover:scale-110 transition-transform origin-left"></i>
-                        <span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-full animate-pulse">動画あり</span>
-                    </div>
+                    <i class="fa-solid fa-podcast text-4xl text-brand-orange mb-6 group-hover:scale-110 transition-transform origin-left"></i>
                     <h3 class="font-bold text-lg mb-3 group-hover:text-brand-orange transition-colors">LIVE配信（月2回）</h3>
                     <p class="text-sm text-brand-dark/60 leading-relaxed mb-6 flex-grow">月2回のライブ配信。座学やQ&Aで、遠方にいても直接指導を受けている感覚に。</p>
                     <div class="mt-auto text-brand-orange font-bold text-sm flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
-                        サンプルを見る <i class="fa-regular fa-circle-play text-lg"></i>
+                        詳しく見る <i class="fa-solid fa-arrow-right"></i>
                     </div>
                 </div>
 
@@ -831,9 +840,6 @@
                     
                     <!-- Modal Footer -->
                     <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
-                        <a href="#contact" onclick="closeServiceModal()" class="inline-flex w-full justify-center rounded-full bg-brand-orange px-8 py-3 text-sm font-bold text-white shadow-sm hover:bg-orange-600 sm:ml-3 sm:w-auto items-center gap-2 transform hover:scale-105 transition">
-                            <i class="fa-brands fa-line"></i> 無料体験へ進む
-                        </a>
                         <button type="button" class="mt-3 inline-flex w-full justify-center rounded-full bg-white px-8 py-3 text-sm font-bold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto" onclick="closeServiceModal()">閉じる</button>
                     </div>
                 </div>
@@ -1080,62 +1086,17 @@
         </div>
     </section>
 
-    <!-- CTA / Contact Section -->
-    <section class="py-24 bg-brand-orange text-white text-center relative overflow-hidden" id="contact">
-        <div class="absolute inset-0 bg-[url('./assets/images/bg1.png')] opacity-10"></div>
-        <div class="container mx-auto px-6 relative z-10 fade-up">
-            <h2 class="text-3xl md:text-5xl font-black mb-6">さあ、新しい景色を見に行こう。</h2>
-            <p class="text-white/90 font-bold mb-10 max-w-2xl mx-auto leading-relaxed">
-                「もっと速くなりたい」「怪我なく楽しく走りたい」<br>
-                あなたのその想いを、私たちが全力でサポートします。<br>
-                まずはLINEで、あなたの現状と目標をお聞かせください。
-            </p>
-            <a href="#" class="inline-flex items-center justify-center gap-3 bg-white text-brand-orange font-bold text-lg px-10 py-5 rounded-full shadow-xl hover:shadow-2xl hover:scale-105 transition duration-300">
-                <i class="fa-brands fa-line text-2xl text-[#06C755]"></i> LINEで無料相談する
-            </a>
-            <p class="text-xs text-white/80 mt-4">※登録後、すぐに無料ヒアリングシートが届きます。</p>
-        </div>
-    </section>
-
     <!-- Footer -->
     <footer class="bg-brand-navy text-white/60 py-12 border-t border-white/10 text-sm">
-        <div class="container mx-auto px-6">
-            <div class="grid md:grid-cols-4 gap-8 mb-12">
-                <div class="col-span-1 md:col-span-2">
-                    <span class="font-en font-black text-2xl text-white tracking-tighter mb-4 block">RUNCAMP</span>
-                    <p class="mb-6 leading-relaxed">
-                        ランニングをもっと夢中に。<br>
-                        プロの指導と仲間の力で、自己ベスト更新をサポートする大人のランニングコミュニティ。
-                    </p>
-                    <div class="flex gap-4">
-                        <a href="https://www.instagram.com/hayateooono/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-orange hover:text-white transition">
-                            <i class="fa-brands fa-instagram text-lg"></i>
-                        </a>
-                        <a href="https://www.youtube.com/@hayateooono" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-orange hover:text-white transition">
-                            <i class="fa-brands fa-youtube text-lg"></i>
-                        </a>
-                    </div>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold mb-4 font-en tracking-widest text-xs">MENU</h4>
-                    <ul class="space-y-3">
-                        <li><a href="#concept" class="hover:text-brand-orange transition">CONCEPT</a></li>
-                        <li><a href="#method" class="hover:text-brand-orange transition">METHOD</a></li>
-                        <li><a href="#service" class="hover:text-brand-orange transition">SERVICE</a></li>
-                        <li><a href="#plan" class="hover:text-brand-orange transition">PLAN</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold mb-4 font-en tracking-widest text-xs">INFO</h4>
-                    <ul class="space-y-3">
-                        <li><a href="#" class="hover:text-brand-orange transition">運営会社</a></li>
-                        <li><a href="#" class="hover:text-brand-orange transition">利用規約</a></li>
-                        <li><a href="#" class="hover:text-brand-orange transition">プライバシーポリシー</a></li>
-                        <li><a href="#" class="hover:text-brand-orange transition">特定商取引法に基づく表記</a></li>
-                    </ul>
-                </div>
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-12">
+                <span class="font-en font-black text-2xl text-white tracking-tighter mb-4 block">RUNCAMP</span>
+                <p class="leading-relaxed">
+                    ランニングをもっと夢中に。<br>
+                    プロの指導と仲間の力で、自己ベスト更新をサポートする大人のランニングコミュニティ。
+                </p>
             </div>
-            <div class="text-center pt-8 border-t border-white/10 text-xs font-en tracking-widest">
+            <div class="pt-8 border-t border-white/10 text-xs font-en tracking-widest">
                 &copy; 2026 RUNCAMP. All Rights Reserved.
             </div>
         </div>
@@ -1151,8 +1112,8 @@
                 desc: '<p class="font-bold text-brand-navy mb-2">「今日は何をすればいい？」の迷いをゼロに。</p><p>あなたの現在の走力、目標（サブ3、サブ4、完走など）、生活スタイル（練習できる頻度や時間）をヒアリングし、プロのコーチがオーダーメイドでメニューを作成します。「頑張りすぎる」ことも「サボりすぎる」こともなく、着実に積み上げられるプランです。</p>'
             },
             'ex': {
-                title: 'フォーム改善EX動画',
-                media: '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/zM7eN5uY4gE?si=demo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>',
+                title: 'フォーム改善エクササイズ',
+                media: '<img src="./assets/images/service_ex.jpg" class="w-full h-full object-cover">',
                 desc: '<p class="font-bold text-brand-navy mb-2">走る前の「5分」で走りが変わる。</p><p>仙福トレーナー監修の「動き作り」動画が見放題です。股関節の可動域を広げるストレッチや、体幹にスイッチを入れるエクササイズなど、スマホがあればどこでも実践可能。「ただ走るだけ」から「機能を使って走る」へシフトしましょう。</p>'
             },
             'chat': {
@@ -1162,7 +1123,7 @@
             },
             'live': {
                 title: 'LIVE配信（月2回）',
-                media: '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/S3_S7c6zI_I?si=demo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>',
+                media: '<img src="./assets/images/service_live.jpg" class="w-full h-full object-cover">',
                 desc: '<p class="font-bold text-brand-navy mb-2">オンラインでも「直接指導」の熱量を。</p><p>月2回開催される限定ライブ配信では、ランニング理論の座学や、その場でのQ&Aセッションを行います。アーカイブも残るため、リアルタイムで参加できなくても安心。ラジオ感覚で学びを深めることができます。</p>'
             },
             'community': {
